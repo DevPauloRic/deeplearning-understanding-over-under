@@ -1,0 +1,21 @@
+""" 
+
+Qual modelo apresentou underfitting?
+O modelo model_under (com apenas 5 neurônios na camada oculta), pois é muito simples e não consegue capturar a complexidade dos dados.
+
+Qual modelo apresentou overfitting?
+O modelo model_over (com 3 camadas ocultas de 512 neurônios cada, treinado por 20 épocas), pois apresenta alta acurácia no treino, mas a acurácia na validação estagna ou diminui, 
+indicando que o modelo memorizou os dados de treino em vez de generalizar.
+
+O Dropout ajudou? Como?
+Sim, o Dropout ajudou a reduzir o overfitting. Ele foi aplicado nas camadas do model_reg com taxa de 0.3, desativando aleatoriamente neurônios durante o treino,
+o que força o modelo a aprender representações mais robustas e menos dependentes de neurônios específicos,
+melhorando a generalização para dados não vistos.
+
+O EarlyStopping interrompeu o treinamento em qual momento?
+O EarlyStopping monitorou a val_loss com paciência de 3 épocas. Ele interrompeu o treinamento quando a perda na validação parou de melhorar por 3 épocas consecutivas, 
+evitando que o modelo continuasse treinando desnecessariamente e potencialmente piorasse a generalização. (Neste meu exemplo ele parou na epoch 14)
+
+Qual modelo apresentou melhor generalização?
+O modelo model_reg (com Dropout e EarlyStopping), pois as técnicas de regularização impediram o overfitting, resultando em melhor desempenho consistente entre treino e validação.
+ """
